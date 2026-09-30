@@ -55,7 +55,7 @@ export class StrungElement<E extends StringableElement, O extends StrungElementO
     this.#element.domNode.dataset.displacementDirection = `${direction(linePoint, centerPoint) - linePoint.direction}`;
   }
 
-  get domNode() {
+  get domNode(): E['domNode'] {
     return this.#element.domNode;
   }
 
