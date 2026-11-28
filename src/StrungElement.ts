@@ -225,6 +225,24 @@ export class StrungElement<E extends StringableElement, O extends StrungElementO
     this.displacementDirection = Math.atan2(displacementY, displacementX);
   }
 
+  /**
+   * Repositions the strung element to be centered on the closest point on its owner line
+   * (by setting displacement magnitude to zero and adjusting its line X coordinate).
+   */
+  reanchor(): void {
+    let centerPoint = {
+      x: this.#element.centerX,
+      y: this.#element.centerY,
+    };
+
+    this.#element.domNode.dataset.lineX = `${Line.matching(this.owner).closestLength(centerPoint) - (this.owner.length / 2)}`;
+
+    // calculate line X before changing displacement
+    this.#element.domNode.dataset.displacementMagnitude = '0';
+
+    this.#reposition();
+  }
+
   #reposition() {
     let linePoint = this.#linePoint;
 

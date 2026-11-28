@@ -316,6 +316,31 @@ its value is not directly stored as a data attribute.
 Mutation observers watching `data-displacement-magnitude` and `data-displacement-direction` attributes
 may be used to watch for changes to displacement Y component.
 
+### `reanchor()`
+
+Repositions the strung element so that it is centered on the closest point on its owner element's line.
+
+This is accomplished by setting its displacement magnitude to zero
+and adjusting its line X coordinate.
+
+```javascript
+var circle = Circle.create();
+
+// any bond (e.g., a primary or secondary bond)
+var owner;
+
+var strungElement = new StrungElement(circle, owner);
+
+// displace the strung element from the line of the owner bond
+strungElement.displacementMagnitude = 10;
+strungElement.displacementDirection = Math.PI / 2;
+
+// center the strung element on the closest point on the owner bond line
+strungElement.reanchor();
+
+strungElement.displacementMagnitude; // 0
+```
+
 ### `drag()`
 
 Move the strung element by the specified X and Y amounts.

@@ -433,6 +433,55 @@ describe('`class StrungElement`', () => {
     });
   });
 
+  test('`reanchor()`', () => {
+    var element = new DrawingElementMock();
+
+    var owner = LineMock.connecting({ x: 0, y: 0 }, { x: 10, y: 0 });
+
+    element.centerX = 3;
+    element.centerY = 4;
+
+    var strungElement = new StrungElement(element, owner);
+
+    strungElement.reanchor();
+
+    // centers the element on the closest point on the owner line
+    expect(element.centerX).toBeCloseTo(3);
+    expect(element.centerY).toBeCloseTo(0);
+
+    // line X is relative to the midpoint of the owner
+    expect(strungElement.lineX).toBeCloseTo(-2);
+    expect(Number.parseFloat(element.domNode.dataset.lineX)).toBeCloseTo(-2);
+
+    // displacement magnitude is set to zero
+    expect(strungElement.displacementMagnitude).toBe(0);
+    expect(element.domNode.dataset.displacementMagnitude).toBe('0');
+
+    // moves the element after its displacement is changed
+    strungElement.displacementMagnitude = 6;
+    strungElement.displacementDirection = Math.PI / 2;
+
+    expect(element.centerX).toBeCloseTo(3);
+    expect(element.centerY).toBeCloseTo(6);
+
+    strungElement.reanchor();
+
+    expect(element.centerX).toBeCloseTo(3);
+    expect(element.centerY).toBeCloseTo(0);
+    expect(strungElement.lineX).toBeCloseTo(-2);
+    expect(strungElement.displacementMagnitude).toBe(0);
+
+    // can reanchor after the element is moved manually
+    element.centerX = 8;
+    element.centerY = -5;
+
+    strungElement.reanchor();
+
+    expect(element.centerX).toBeCloseTo(8);
+    expect(element.centerY).toBeCloseTo(0);
+    expect(strungElement.lineX).toBeCloseTo(3);
+  });
+
   test('`drag()`', () => {
     var owner = LineMock.connecting({ x: 10, y: 11 }, { x: 50, y: 52 });
 
