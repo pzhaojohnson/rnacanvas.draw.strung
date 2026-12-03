@@ -73,5 +73,20 @@ export class LineMock {
     return { x, y, direction };
   }
 
+  closestPoint(p) {
+    let length = this.length;
+
+    // projection of the point onto the line (clamped to the line segment)
+    let t = length === 0 ? 0 : (
+      ((p.x - this.x1) * Math.cos(this.direction)) + ((p.y - this.y1) * Math.sin(this.direction))
+    );
+
+    t = Math.min(Math.max(t, 0), length);
+
+    let { x, y } = this.atLength(t);
+
+    return { x, y, length: t };
+  }
+
   addEventListener = jest.fn();
 }

@@ -1,7 +1,5 @@
 import type { Linear } from './Linear';
 
-import { Line } from './Line';
-
 import type { DrawingElement } from './DrawingElement';
 
 import type { Centerable } from './Centerable';
@@ -38,7 +36,7 @@ export class StrungElement<E extends StringableElement, O extends StrungElementO
     let midlength = this.owner.length / 2;
 
     // don't forget to calculate in relation to midlength
-    this.#element.domNode.dataset.lineX = `${Line.matching(this.owner).closestLength(centerPoint) - midlength}`;
+    this.#element.domNode.dataset.lineX = `${this.owner.closestPoint(centerPoint).length - midlength}`;
   }
 
   /**
@@ -235,7 +233,7 @@ export class StrungElement<E extends StringableElement, O extends StrungElementO
       y: this.#element.centerY,
     };
 
-    this.#element.domNode.dataset.lineX = `${Line.matching(this.owner).closestLength(centerPoint) - (this.owner.length / 2)}`;
+    this.#element.domNode.dataset.lineX = `${this.owner.closestPoint(centerPoint).length - (this.owner.length / 2)}`;
 
     // calculate line X before changing displacement
     this.#element.domNode.dataset.displacementMagnitude = '0';

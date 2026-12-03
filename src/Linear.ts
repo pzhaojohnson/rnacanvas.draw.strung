@@ -1,3 +1,5 @@
+import type { Point } from './Point';
+
 /**
  * Implemented by elements that form a line (e.g., a bond).
  *
@@ -29,6 +31,12 @@ export interface Linear {
      */
     readonly direction: number;
   };
+
+  /**
+   * Returns the closest point along the line to the specified point
+   * (as well as the closest length along the line).
+   */
+  closestPoint(p: Point): Point & { length: number };
 
   addEventListener(name: 'change', listener: () => void): void;
 }

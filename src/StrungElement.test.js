@@ -443,7 +443,12 @@ describe('`class StrungElement`', () => {
 
     var strungElement = new StrungElement(element, owner);
 
+    var closestPointSpy = jest.spyOn(owner, 'closestPoint');
+
     strungElement.reanchor();
+
+    // uses the closest point method of the owner
+    expect(closestPointSpy).toHaveBeenCalledWith({ x: 3, y: 4 });
 
     // centers the element on the closest point on the owner line
     expect(element.centerX).toBeCloseTo(3);
